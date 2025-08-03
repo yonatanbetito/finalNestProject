@@ -1,14 +1,17 @@
 import { Controller, Post, Body } from '@nestjs/common';
+import { AuthService } from './auth.service';
 
 @Controller('auth')
 export class AuthController {
+  constructor(private authService: AuthService) {}
+
   @Post('login')
   login(@Body() body: any) {
-    return { message: 'mocked login', token: 'FAKE_TOKEN', role: 'soldier' };
+    return this.authService.login(body);
   }
 
   @Post('register')
   register(@Body() body: any) {
-    return { message: 'mocked register' };
+    return this.authService.register(body);
   }
 }
